@@ -1,3 +1,4 @@
+```python
 import streamlit as st
 import matplotlib.pyplot as plt
 import numpy as np
@@ -105,26 +106,21 @@ def generate_random_maze(difficulty):
 
         if path:
 
-            path_cells = set(path)
+            special_cells = path[1:-1]
 
-            free_cells = [
-                (r, c)
-                for r in range(rows)
-                for c in range(cols)
-                if grid[r][c] == 0
-                and (r, c) not in path_cells
-            ]
-
-            number_of_special_cells = min(2, len(free_cells))
+            number_of_special_cells = min(
+                2,
+                len(special_cells)
+            )
 
             if number_of_special_cells > 0:
 
-                special_cells = random.sample(
-                    free_cells,
+                selected_cells = random.sample(
+                    special_cells,
                     number_of_special_cells
                 )
 
-                for row, col in special_cells:
+                for row, col in selected_cells:
                     grid[row][col] = 5
 
             return new_maze
@@ -232,8 +228,6 @@ def draw_maze(current_maze, path=None):
         vmax=2
     )
 
-    # Draw grid lines
-
     ax.set_xticks(np.arange(-0.5, cols, 1))
     ax.set_yticks(np.arange(-0.5, rows, 1))
 
@@ -306,8 +300,6 @@ def draw_maze(current_maze, path=None):
             marker="o",
             markersize=4
         )
-
-        # Draw robot at last position
 
         robot_row, robot_col = path[-1]
 
@@ -637,7 +629,7 @@ if st.button("Compare All Algorithms"):
 
     st.dataframe(
         df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -864,3 +856,4 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+```
